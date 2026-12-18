@@ -2,19 +2,18 @@
 
 :root{
   --bg:#06130d; --panel:rgba(14,44,31,.58); --line:rgba(255,236,205,.15);
-  --text:#fff8ee; --muted:#b4c8ba; --soft:#ffe9c7;
-  --red:#e5383b; --green:#1fa05f; --gold:#f6c453;
-  --violet:var(--gold); /* accent colour used across the page */
+  --text:#fff; --muted:#aebdb3; --soft:#eef0ec;
+  --red:#e5383b;                         /* the one accent colour; everything else is white on dark green */
   /* snow */
-  --snow-cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 16'%3E%3Cg fill='%23a9c8e6'%3E%3Ccircle cx='7' cy='10.2' r='5'/%3E%3Ccircle cx='19' cy='8.7' r='6'/%3E%3Ccircle cx='31' cy='10.7' r='4.5'/%3E%3Ccircle cx='43' cy='8.2' r='6.5'/%3E%3Ccircle cx='56' cy='10.2' r='5'/%3E%3Crect y='10' width='64' height='2.6'/%3E%3Cellipse cx='12' cy='13.5' rx='2' ry='3'/%3E%3Cellipse cx='36' cy='13.5' rx='2' ry='3.5'/%3E%3Cellipse cx='50' cy='13' rx='1.8' ry='3'/%3E%3C/g%3E%3Cg fill='white'%3E%3Ccircle cx='7' cy='9' r='5'/%3E%3Ccircle cx='19' cy='7.5' r='6'/%3E%3Ccircle cx='31' cy='9.5' r='4.5'/%3E%3Ccircle cx='43' cy='7' r='6.5'/%3E%3Ccircle cx='56' cy='9' r='5'/%3E%3Crect y='9' width='64' height='2.6'/%3E%3Cellipse cx='12' cy='12.3' rx='2' ry='3'/%3E%3Cellipse cx='36' cy='12.3' rx='2' ry='3.5'/%3E%3Cellipse cx='50' cy='11.8' rx='1.8' ry='3'/%3E%3C/g%3E%3C/svg%3E");
+  --snow-cap:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 16'%3E%3Cg transform='translate(0 1.3)' fill='%23c9d6e4'%3E%3Cpath d='M0 12V9C6 4 12 3 18 6C22 8 25 9.5 30 7.5C36 3 44 2 50 5C55 7 58 9 63 8C70 5 76 3 83 5C89 7 92 9.5 97 8C103 6 108 3 114 4C120 5 124 8 128 9V12Z'/%3E%3Cpath d='M20 10h4v3a2 2.6 0 0 1-4 0Z'/%3E%3Cpath d='M66 10h3.6v2.2a1.8 2.4 0 0 1-3.6 0Z'/%3E%3Cpath d='M100 10h4v3.4a2 2.6 0 0 1-4 0Z'/%3E%3C/g%3E%3Cg fill='white'%3E%3Cpath d='M0 12V9C6 4 12 3 18 6C22 8 25 9.5 30 7.5C36 3 44 2 50 5C55 7 58 9 63 8C70 5 76 3 83 5C89 7 92 9.5 97 8C103 6 108 3 114 4C120 5 124 8 128 9V12Z'/%3E%3Cpath d='M20 10h4v3a2 2.6 0 0 1-4 0Z'/%3E%3Cpath d='M66 10h3.6v2.2a1.8 2.4 0 0 1-3.6 0Z'/%3E%3Cpath d='M100 10h4v3.4a2 2.6 0 0 1-4 0Z'/%3E%3C/g%3E%3C/svg%3E");
   --flake:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M12 2v20M3.3 7l17.4 10M3.3 17L20.7 7'/%3E%3Cpath d='M12 5.5l-2.2-2M12 5.5l2.2-2M12 18.5l-2.2 2M12 18.5l2.2 2M5.8 8.6L3.3 9.3M5.8 8.6l.7-2.5M18.2 15.4l2.5-.7M18.2 15.4l-.7 2.5M5.8 15.4l-2.5-.7M5.8 15.4l.7 2.5M18.2 8.6l2.5.7M18.2 8.6l-.7-2.5'/%3E%3C/svg%3E");
 }
 *{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--bg);overflow-x:hidden;overscroll-behavior:none}
-body{margin:0;background:radial-gradient(circle at 78% 8%,rgba(229,56,59,.16) 0,transparent 34%),radial-gradient(circle at 50% 22%,#0d2a1d 0,#06130d 44%,#030b07 100%);background-color:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;overflow-x:hidden;min-height:100vh;overscroll-behavior:none}
-body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-4;background:radial-gradient(circle at 50% 48%,rgba(31,160,95,.07),transparent 38%)}
+html{scroll-behavior:smooth;overflow-x:hidden;overscroll-behavior:none}
+body{margin:0;background:radial-gradient(circle at 50% 22%,#0e2a1d 0,#07130d 46%,#030a06 100%);background-color:var(--bg);color:var(--text);font-family:Manrope,Arial,sans-serif;overflow-x:hidden;min-height:100vh;overscroll-behavior:none}
+
 #snow{position:fixed;inset:0;width:100%;height:100%;z-index:-3}
-.aurora{position:fixed;inset:-30%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 70% 30%,rgba(229,56,59,.17),transparent 20%),radial-gradient(circle at 26% 70%,rgba(31,160,95,.17),transparent 24%);filter:blur(35px);animation:drift 16s ease-in-out infinite alternate}
+.aurora{position:fixed;inset:-30%;z-index:-2;pointer-events:none;background:radial-gradient(circle at 72% 30%,rgba(255,255,255,.05),transparent 24%),radial-gradient(circle at 26% 70%,rgba(255,255,255,.035),transparent 26%);filter:blur(35px);animation:drift 16s ease-in-out infinite alternate}
 @keyframes drift{to{transform:translate(4%,-3%) scale(1.08)}}
 
 /* Christmas lights across the top of the page */
@@ -28,18 +27,18 @@ body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-4;ba
 .page{width:min(1180px,calc(100% - 40px));margin:auto}
 .nav{height:96px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-top:14px}
 .brand{font-size:18px;font-weight:800;letter-spacing:.18em}.brand span,h1 span,.section-heading h2 span{color:var(--red)}
-.eq{height:14px;display:flex;gap:2px;align-items:center}.eq i{display:block;width:2px;height:5px;background:var(--gold);border-radius:3px}.playing .eq i{animation:eq .6s ease-in-out infinite alternate}.playing .eq i:nth-child(2){animation-delay:.2s}.playing .eq i:nth-child(3){animation-delay:.4s}
+.eq{height:14px;display:flex;gap:2px;align-items:center}.eq i{display:block;width:2px;height:5px;background:#fff;border-radius:3px}.playing .eq i{animation:eq .6s ease-in-out infinite alternate}.playing .eq i:nth-child(2){animation-delay:.2s}.playing .eq i:nth-child(3){animation-delay:.4s}
 @keyframes eq{to{height:13px}}
 .hero{min-height:590px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:30px;padding:72px 0 55px}
-.eyebrow{font:500 10px "DM Mono";letter-spacing:.16em;color:var(--gold);margin:0 0 18px}
-h1{font-size:clamp(72px,12vw,156px);line-height:.85;letter-spacing:-.075em;margin:0;font-weight:800;background:linear-gradient(180deg,#fff 20%,#ffe3b8);-webkit-background-clip:text;background-clip:text}
+.eyebrow{font:500 10px "DM Mono";letter-spacing:.16em;color:#ff6f72;margin:0 0 18px}
+h1{font-size:clamp(72px,12vw,156px);line-height:.85;letter-spacing:-.075em;margin:0;font-weight:800;background:linear-gradient(180deg,#fff 30%,#e4ebe5);-webkit-background-clip:text;background-clip:text}
 h1 span{-webkit-text-fill-color:var(--red)}
 h1{-webkit-text-fill-color:transparent}
 .intro{max-width:480px;color:var(--muted);font-size:16px;line-height:1.8;margin:34px 0}
 .stats{display:flex;gap:32px;border-top:1px solid var(--line);padding-top:23px;max-width:620px}.stats div{display:grid;gap:5px}.stats strong{font-size:25px;letter-spacing:-.04em}.stats span{font:500 8px "DM Mono";letter-spacing:.11em;color:var(--muted)}
 .visual{height:500px;position:relative;display:grid;place-items:center;isolation:isolate}
-.moon{width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#e4ffe9 0 2%,#38c47c 22%,#0f6b3f 58%,#06301c 100%);box-shadow:0 0 100px rgba(40,190,110,.26),0 0 0 1px rgba(255,236,205,.06);position:absolute;opacity:.9}
-.orbit{position:absolute;border:1px solid rgba(246,196,83,.26);border-radius:50%;width:380px;height:150px;transform:rotate(-25deg);animation:spin 14s linear infinite}.orbit-b{width:300px;height:420px;transform:rotate(35deg);animation-duration:22s;border-color:rgba(229,56,59,.28)}
+.moon{width:310px;height:310px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.2),rgba(255,255,255,.07) 55%,rgba(255,255,255,.02) 72%);box-shadow:0 0 90px rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.07);position:absolute}
+.orbit{position:absolute;border:1px solid rgba(255,255,255,.12);border-radius:50%;width:380px;height:150px;transform:rotate(-25deg);animation:spin 14s linear infinite}.orbit-b{width:300px;height:420px;transform:rotate(35deg);animation-duration:22s;border-color:rgba(255,255,255,.09)}
 @keyframes spin{to{rotate:360deg}}
 .hero-card-stage{position:absolute;inset:0;z-index:3;display:flex;align-items:center;justify-content:center;-webkit-perspective:1450px;perspective:1450px;perspective-origin:50% 48%;touch-action:none;user-select:none;-webkit-user-select:none}
 .hero-card-stage .card-glow{width:70%;height:120px;bottom:16%}
@@ -47,15 +46,15 @@ h1{-webkit-text-fill-color:transparent}
 .hero-card-hint .drag-dot{width:5px;height:5px;border-radius:50%;background:var(--red);box-shadow:0 0 12px rgba(229,56,59,.85)}
 .visual-caption{position:absolute;right:4%;bottom:2%;font:500 9px "DM Mono";line-height:1.8;letter-spacing:.16em;color:rgba(255,248,238,.6);text-align:right}
 
-/* Santa: four photographed views, blended while the sleigh turns */
-.card-glow{position:absolute;width:min(560px,84%);height:170px;bottom:16%;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(0,0,0,.5),transparent 48%),radial-gradient(ellipse,rgba(229,56,59,.32),transparent 67%);filter:blur(26px);transform:rotate(-3deg);transition:opacity .3s}
+/* Santa: a real 3D model drawn by three.js (santa3d.js); the photo is only a fallback */
+.card-glow{position:absolute;width:min(560px,84%);height:170px;bottom:16%;border-radius:50%;background:radial-gradient(ellipse at 50% 60%,rgba(0,0,0,.5),transparent 48%),radial-gradient(ellipse,rgba(229,56,59,.28),transparent 67%);filter:blur(26px);transform:rotate(-3deg);transition:opacity .3s}
 .hero-card-stage.is-dragging .card-glow{opacity:.75}
-.santa{--ms:.92;flex:none;width:600px;height:480px;position:relative;will-change:transform;cursor:grab;outline:none}
+.santa{position:absolute;inset:0;cursor:grab;outline:none}
 .hero-card-stage.is-dragging .santa{cursor:grabbing}
-.santa:focus-visible{outline:1px dashed rgba(246,196,83,.7);outline-offset:-30px;border-radius:40px}
-.santa-bob{position:absolute;inset:0;perspective:1100px;animation:bob 5s ease-in-out infinite}
-@keyframes bob{50%{translate:0 -10px}}
-.sv{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;user-select:none;-webkit-user-drag:none;opacity:0;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45));will-change:transform,opacity}
+.santa:focus-visible{outline:1px dashed rgba(255,255,255,.5);outline-offset:-12px;border-radius:30px}
+.santa-canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}
+.santa-fallback{position:absolute;left:50%;top:50%;width:min(600px,100%);height:auto;transform:translate(-50%,-50%);pointer-events:none;user-select:none;-webkit-user-drag:none;filter:drop-shadow(0 18px 24px rgba(0,0,0,.45))}
+.has-3d .santa-fallback{display:none}
 
 /* ---------- iPhone-style liquid glass buttons (with snow) ---------- */
 .apple-button{
@@ -84,32 +83,57 @@ h1{-webkit-text-fill-color:transparent}
 .apple-button:hover{filter:brightness(1.1)}
 .apple-button:focus-visible{outline:2px solid rgb(255 255 255/.85);outline-offset:3px}
 .apple-button.red{--tint:229 56 59;--tint-a:.58}
-.apple-button.green{--tint:31 160 95;--tint-a:.55}
 .apple-button.glass{--tint:255 255 255;--tint-a:.13}
-.apple-button:not(.glass):not(.green){--tint:229 56 59;--tint-a:.58}
+.apple-button:not(.glass){--tint:229 56 59;--tint-a:.58}
 /* snow lying on top of the button */
-.apple-button::before{content:"";position:absolute;left:10%;right:10%;top:-8px;height:12px;background:var(--snow-cap) center top/auto 100% repeat-x;
+.apple-button::before{content:"";position:absolute;left:10%;right:10%;top:-8px;height:12px;background:var(--snow-cap) center top/auto 100% repeat-x;transform-origin:50% 100%;transform:translate(calc(var(--lx,0)*.35px),calc(var(--press,0)*-2px)) scale(1,calc(1 + var(--press,0)*.45)) skewX(calc(var(--lx,0)*-1.3deg));
   -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);
   filter:drop-shadow(0 1px 1px rgb(0 0 0/.25));pointer-events:none;z-index:2}
-/* snowflakes resting on the glass */
-.apple-button::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;
-  background:var(--flake) 9% 56%/11px no-repeat,var(--flake) 90% 30%/9px no-repeat,var(--flake) 76% 84%/7px no-repeat,var(--flake) 30% 14%/6px no-repeat;
-  opacity:.8;animation:twinkle 4.5s ease-in-out infinite}
-@keyframes twinkle{50%{opacity:.35}}
+
+/* snowflakes lying on the glass: real elements, they drift, twinkle, and fly apart when the button is pressed */
+.sf{position:absolute;left:calc(var(--l)*1%);top:calc(var(--t)*1%);width:calc(var(--s)*1px);height:calc(var(--s)*1px);margin:calc(var(--s)*-.5px) 0 0 calc(var(--s)*-.5px);pointer-events:none;z-index:1;opacity:.85;
+  transition:translate .6s cubic-bezier(.2,1.6,.4,1),scale .5s cubic-bezier(.2,1.6,.4,1),rotate .8s cubic-bezier(.2,1.3,.4,1),opacity .3s}
+.sf::before{content:"";position:absolute;inset:0;background:var(--flake) center/contain no-repeat;filter:drop-shadow(0 0 2px rgb(255 255 255/.7));
+  animation:sfSpin var(--sp,18s) linear infinite,sfGlint var(--tw,4s) ease-in-out infinite;animation-delay:0s,var(--dl,0s)}
+@keyframes sfSpin{to{rotate:360deg}}
+@keyframes sfGlint{50%{opacity:.35}}
+.apple-button:hover .sf{opacity:1}
+.apple-button.pressing .sf{translate:calc(var(--dx)*1px) calc(var(--dy)*1px);scale:1.7;rotate:var(--rt,140deg);opacity:1}
+.apple-button.pressing .sf::before{animation-duration:2.2s,.5s}
+/* the snow cap gets knocked off, then slowly builds up again */
+@keyframes capShake{
+  0%{opacity:1;scale:1 1;translate:0 0}
+  9%{opacity:.95;scale:1.05 .8;translate:0 1px}
+  18%{opacity:.2;scale:1 .22;translate:0 4px}
+  42%{opacity:.2;scale:1 .22;translate:0 4px}
+  100%{opacity:1;scale:1 1;translate:0 0}
+}
+.apple-button.shaken::before{animation:capShake 2.6s cubic-bezier(.3,.7,.2,1) both}
+/* particles that fall off buttons */
+#fx{position:fixed;inset:0;width:100%;height:100%;z-index:90;pointer-events:none}
+
+/* snow scattered across the whole page background */
+.decor{position:absolute;left:0;top:0;width:100%;height:100vh;z-index:-1;pointer-events:none;overflow:hidden}
+.dflake{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1px);width:calc(var(--s)*1px);height:calc(var(--s)*1px);background:var(--flake) center/contain no-repeat;opacity:var(--o,.3);rotate:var(--r,0deg);filter:drop-shadow(0 0 5px rgb(255 255 255/.45));
+  animation:dflake var(--d,12s) ease-in-out infinite alternate;animation-delay:var(--dl,0s)}
+@keyframes dflake{to{translate:calc(var(--sw,12)*1px) 18px;rotate:calc(var(--r,0deg) + 70deg);opacity:calc(var(--o,.3)*.55)}}
+/* a snowdrift at the very bottom of the page */
+.snow-drift{position:relative;height:96px;margin-top:-6px;overflow:hidden;pointer-events:none}
+.snow-drift::before,.snow-drift::after{content:"";position:absolute;left:0;right:0;bottom:0;background-repeat:repeat-x;background-position:bottom left}
+.snow-drift::before{height:84px;opacity:.5;background-size:760px 84px;background-position:bottom 240px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 760 84' preserveAspectRatio='none'%3E%3Cpath d='M0 40C70 14 140 12 220 34S360 62 440 36 600 8 680 30 740 42 760 40V84H0Z' fill='%23b7d3ee'/%3E%3C/svg%3E")}
+.snow-drift::after{height:64px;background-size:620px 64px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 620 64' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='white'/%3E%3Cstop offset='1' stop-color='%23dcebf9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 30C60 6 130 6 200 26S330 50 410 28 560 4 620 30V64H0Z' fill='url(%23g)'/%3E%3C/svg%3E")}
+@media(max-width:760px){.snow-drift{height:70px}.snow-drift::before{height:60px;background-size:540px 60px}.snow-drift::after{height:46px;background-size:440px 46px}}
 
 .apple-button.round{width:40px;height:40px;padding:0;border-radius:50%;font-size:22px;font-weight:500;line-height:1}
 .apple-button.round::before{left:16%;right:16%;top:-6px;height:10px}
-.apple-button.round::after{background:var(--flake) 70% 62%/8px no-repeat,var(--flake) 20% 70%/6px no-repeat}
 
 .music-toggle{height:42px;padding:0 20px;border-radius:21px;font:500 10px "DM Mono",monospace;letter-spacing:.12em;text-shadow:none;--tint:255 255 255;--tint-a:.14}
 .music-toggle::before{top:-7px;height:11px}
-.music-toggle::after{background:var(--flake) 96% 22%/8px no-repeat,var(--flake) 3% 74%/6px no-repeat,var(--flake) 70% 88%/6px no-repeat}
 
 /* link tiles = big glass buttons */
 .links-section{display:grid;grid-template-columns:repeat(2,1fr);gap:18px 12px;padding:10px 0 65px}
 .project-card{display:grid;height:auto;justify-content:normal;min-height:128px;border-radius:30px;padding:25px 26px;grid-template-columns:35px 1fr 24px;align-items:start;gap:12px;text-align:left;font:inherit;letter-spacing:normal}
 .project-card::before{left:6%;right:6%;top:-10px;height:16px}
-.project-card::after{background:var(--flake) 86% 70%/14px no-repeat,var(--flake) 55% 20%/9px no-repeat,var(--flake) 62% 82%/8px no-repeat,var(--flake) 96% 14%/7px no-repeat}
 .card-number{font:500 10px "DM Mono";color:var(--soft);text-shadow:none}
 .project-card h2{margin:0;font-size:18px;letter-spacing:-.03em}
 .project-card p{margin:5px 0 0;color:rgb(255 255 255/.78);font-size:12px;font-weight:500}
@@ -118,13 +142,13 @@ h1{-webkit-text-fill-color:transparent}
 
 .portfolio-section{padding:4px 0 78px}.section-heading{display:flex;align-items:flex-end;justify-content:space-between;gap:35px;border-top:1px solid var(--line);padding:48px 0 22px}.section-heading .eyebrow{margin:0 0 12px}.section-heading h2{margin:0;font-size:clamp(34px,5vw,58px);line-height:1;letter-spacing:-.06em}.section-note{max-width:380px;margin:0;color:var(--muted);font-size:12px;line-height:1.7;text-align:right}
 .portfolio-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.portfolio-card{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(26,70,48,.62),rgba(14,34,25,.78));overflow:hidden;transition:transform .3s,border-color .3s}
-.portfolio-card:hover{transform:translateY(-4px);border-color:rgba(246,196,83,.45)}
+.portfolio-card{position:relative;border:1px solid var(--line);border-radius:22px;background:linear-gradient(160deg,rgba(24,58,42,.6),rgba(12,28,21,.8));overflow:hidden;transition:transform .3s,border-color .3s}
+.portfolio-card:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}
 .portfolio-card::after{content:"";position:absolute;left:0;right:0;top:-1px;height:14px;background:var(--snow-cap) 0 0/auto 100% repeat-x;filter:drop-shadow(0 1px 1px rgb(0 0 0/.25));pointer-events:none;z-index:3}
-.portfolio-card-visual{aspect-ratio:1280 / 733;border-bottom:1px solid var(--line);position:relative;overflow:hidden;background:radial-gradient(circle at 78% 28%,rgba(229,56,59,.28),transparent 26%),linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.005));box-shadow:inset 0 0 80px rgba(0,0,0,.18)}
-.portfolio-card-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:hue-rotate(-32deg) saturate(1.05);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
+.portfolio-card-visual{aspect-ratio:1280 / 733;border-bottom:1px solid var(--line);position:relative;overflow:hidden;background:radial-gradient(circle at 78% 28%,rgba(229,56,59,.2),transparent 26%),linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.005));box-shadow:inset 0 0 80px rgba(0,0,0,.18)}
+.portfolio-card-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:hue-rotate(-32deg) saturate(.75);transition:transform .6s cubic-bezier(.2,.8,.2,1)}
 .portfolio-card:hover .portfolio-card-visual img{transform:scale(1.05)}
-.portfolio-card-visual span{text-shadow:0 1px 8px rgba(0,0,0,.8);position:absolute;top:24px;left:18px;z-index:2;font:500 10px "DM Mono";color:var(--gold);letter-spacing:.16em}
+.portfolio-card-visual span{text-shadow:0 1px 8px rgba(0,0,0,.8);position:absolute;top:24px;left:18px;z-index:2;font:500 10px "DM Mono";color:rgba(255,255,255,.85);letter-spacing:.16em}
 .portfolio-card-copy{padding:24px 24px 28px}.portfolio-card-copy h3{margin:0 0 10px;font-size:clamp(20px,2.6vw,26px);line-height:1.1;letter-spacing:-.04em}.portfolio-card-copy p{margin:0 0 24px;color:var(--muted);font-size:13px;line-height:1.75}
 .portfolio-card-copy .apple-button{height:46px;padding:0 26px;border-radius:23px;font-size:15px}
 
@@ -132,22 +156,22 @@ h1{-webkit-text-fill-color:transparent}
 .portfolio-modal-backdrop{position:absolute;inset:0;background:rgba(2,10,6,.78);backdrop-filter:blur(6px)}
 .portfolio-modal-panel{position:relative;width:min(720px,100%);max-height:86vh;overflow:auto;border:1px solid var(--line);border-radius:24px;background:linear-gradient(160deg,rgba(18,52,36,.97),rgba(6,18,12,.99));box-shadow:0 30px 80px rgba(0,0,0,.5);transform:translateY(18px) scale(.98);transition:transform .35s cubic-bezier(.2,.8,.2,1)}.portfolio-modal.is-open .portfolio-modal-panel{transform:none}
 .portfolio-modal-close{position:absolute;top:28px;right:18px;z-index:4}
-.portfolio-modal-visual{position:relative;aspect-ratio:1280 / 733;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(circle at 78% 28%,rgba(229,56,59,.28),transparent 26%),linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.005))}
+.portfolio-modal-visual{position:relative;aspect-ratio:1280 / 733;overflow:hidden;border-bottom:1px solid var(--line);background:radial-gradient(circle at 78% 28%,rgba(229,56,59,.2),transparent 26%),linear-gradient(135deg,rgba(255,255,255,.035),rgba(255,255,255,.005))}
 .portfolio-modal-visual::after{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:var(--snow-cap) 0 0/auto 100% repeat-x;pointer-events:none}
-.portfolio-modal-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:hue-rotate(-32deg) saturate(1.05)}
-.portfolio-modal-copy{padding:30px 34px 34px}.portfolio-modal-copy .card-number{margin:0 0 10px;color:var(--gold)}.portfolio-modal-copy h3{margin:0 0 14px;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.05em}
+.portfolio-modal-visual img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:hue-rotate(-32deg) saturate(.75)}
+.portfolio-modal-copy{padding:30px 34px 34px}.portfolio-modal-copy .card-number{margin:0 0 10px;color:var(--red)}.portfolio-modal-copy h3{margin:0 0 14px;font-size:clamp(24px,3.4vw,34px);letter-spacing:-.05em}
 #modalText{margin:0 0 20px;color:var(--muted);font-size:14px;line-height:1.8}
 .portfolio-modal-list{list-style:none;margin:0;padding:0;display:grid;gap:11px}.portfolio-modal-list li{display:flex;gap:10px;align-items:flex-start;color:var(--soft);font-size:13px;line-height:1.6}
 .portfolio-modal-list li::before{content:"";width:6px;height:6px;margin-top:7px;border-radius:50%;background:var(--red);box-shadow:0 0 8px rgba(229,56,59,.85);flex:none}
 body.no-scroll{overflow:hidden}
 footer{border-top:1px solid var(--line);height:86px;display:flex;justify-content:space-between;align-items:center;color:var(--muted);font:500 9px "DM Mono";letter-spacing:.11em}
-.status{display:flex;align-items:center;gap:8px}.status i{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.status{display:flex;align-items:center;gap:8px}.status i{width:7px;height:7px;background:#fff;border-radius:50%;box-shadow:0 0 12px rgba(255,255,255,.8)}
 .reveal{opacity:0;transform:translateY(18px);animation:reveal .8s cubic-bezier(.2,.8,.2,1) forwards}.delay-1{animation-delay:.08s}.delay-2{animation-delay:.16s}.delay-3{animation-delay:.24s}.delay-4{animation-delay:.32s}@keyframes reveal{to{opacity:1;transform:none}}
 
 @media(max-width:760px){
-  .page{width:min(100% - 28px,1180px)}.nav{height:78px}.hero{grid-template-columns:1fr;padding:55px 0 30px}.visual{height:390px;order:-1}.moon{width:245px;height:245px}.santa{--ms:.6}.hero-card-hint{bottom:0}.stats{gap:18px}.stats strong{font-size:20px}.links-section{grid-template-columns:1fr}
+  .page{width:min(100% - 28px,1180px)}.nav{height:78px}.hero{grid-template-columns:1fr;padding:55px 0 30px}.visual{height:390px;order:-1}.moon{width:245px;height:245px}.hero-card-hint{bottom:0}.stats{gap:18px}.stats strong{font-size:20px}.links-section{grid-template-columns:1fr}
   .section-heading{align-items:flex-start;flex-direction:column;gap:16px;padding-top:38px}.section-note{text-align:left}.portfolio-section{padding-bottom:58px}.portfolio-grid{grid-template-columns:1fr;gap:16px}.portfolio-modal{padding:16px}.portfolio-modal-copy{padding:22px 22px 26px}
   footer{height:auto;padding:25px 0;gap:14px;flex-direction:column;align-items:flex-start}.project-card{min-height:108px}
 }
-@media(max-width:420px){.santa{--ms:.54}.music-toggle{padding:0 14px}.music-toggle #musicText{font-size:9px}.stats{gap:13px;flex-wrap:wrap}.stats span{font-size:7px}.portfolio-card-copy{padding:20px 20px 24px}.portfolio-modal{padding:10px}}
+@media(max-width:420px){.music-toggle{padding:0 14px}.music-toggle #musicText{font-size:9px}.stats{gap:13px;flex-wrap:wrap}.stats span{font-size:7px}.portfolio-card-copy{padding:20px 20px 24px}.portfolio-modal{padding:10px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}}

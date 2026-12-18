@@ -1,10 +1,36 @@
 /* ------------------------------------------------------------------ */
-/* Falling snow                                                        */
+/* Falling snow: soft dots plus real six-armed crystals, with wind     */
 /* ------------------------------------------------------------------ */
 const canvas = document.getElementById('snow');
 const ctx = canvas.getContext('2d');
 let flakes = [];
 const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+// one six-armed snowflake, used by the page snow and by the snow that falls off buttons
+function drawCrystal(c, x, y, r, rot, alpha) {
+  c.save();
+  c.translate(x, y);
+  c.rotate(rot);
+  c.strokeStyle = `rgba(255,255,255,${alpha})`;
+  c.lineWidth = Math.max(1, r * 0.17);
+  c.lineCap = 'round';
+  c.beginPath();
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3;
+    const cos = Math.cos(a), sin = Math.sin(a);
+    c.moveTo(0, 0);
+    c.lineTo(cos * r, sin * r);
+    // little branches
+    const bx = cos * r * 0.6, by = sin * r * 0.6;
+    for (const s of [-1, 1]) {
+      const ba = a + s * 0.75;
+      c.moveTo(bx, by);
+      c.lineTo(bx + Math.cos(ba) * r * 0.34, by + Math.sin(ba) * r * 0.34);
+    }
+  }
+  c.stroke();
+  c.restore();
+}
 
 function resize() {
   const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -13,33 +39,57 @@ function resize() {
   canvas.style.width = innerWidth + 'px';
   canvas.style.height = innerHeight + 'px';
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-  const count = Math.min(150, Math.floor(innerWidth / 8));
-  flakes = Array.from({ length: count }, () => {
+  const dots = Math.min(170, Math.floor(innerWidth / 7));
+  const crystals = innerWidth < 600 ? 14 : 30;
+  flakes = Array.from({ length: dots + crystals }, (_, i) => {
     const depth = Math.random();            // 0 = far and small, 1 = near and big
+    const crystal = i >= dots;
     return {
+      crystal,
       x: Math.random() * innerWidth,
       y: Math.random() * innerHeight,
-      r: 0.8 + depth * depth * 3.2,
-      v: 0.25 + depth * 0.95,
+      r: crystal ? 4 + depth * 9 : 0.8 + depth * depth * 3.2,
+      v: crystal ? 0.3 + depth * 0.7 : 0.25 + depth * 0.95,
+      depth,
       sway: 6 + Math.random() * 16,
       phase: Math.random() * Math.PI * 2,
-      a: 0.35 + depth * 0.55
+      rot: Math.random() * Math.PI * 2,
+      spin: (Math.random() - 0.5) * 0.03,
+      a: crystal ? 0.3 + depth * 0.5 : 0.35 + depth * 0.55
     };
   });
 }
 
 let snowTime = 0;
+let gust = 0;
+let lastScroll = scrollY;
+addEventListener('scroll', () => {
+  // scrolling stirs the snow up a little
+  gust = Math.max(-4, Math.min(4, gust + (scrollY - lastScroll) * 0.03));
+  lastScroll = scrollY;
+}, { passive: true });
+
 function drawSnow() {
   ctx.clearRect(0, 0, innerWidth, innerHeight);
   snowTime += 0.012;
+  gust *= 0.96;
+  const wind = Math.sin(snowTime * 0.35) * 0.35 + Math.sin(snowTime * 0.9) * 0.15 + gust;
   for (const p of flakes) {
     p.y += p.v;
+    p.x += wind * (0.3 + p.depth);
     const x = p.x + Math.sin(snowTime * (0.6 + p.v) + p.phase) * p.sway;
-    if (p.y > innerHeight + 6) { p.y = -6; p.x = Math.random() * innerWidth; }
-    ctx.beginPath();
-    ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
-    ctx.fillStyle = `rgba(255,255,255,${p.a})`;
-    ctx.fill();
+    if (p.y > innerHeight + 14) { p.y = -14; p.x = Math.random() * innerWidth; }
+    if (p.x < -30) p.x += innerWidth + 60;
+    if (p.x > innerWidth + 30) p.x -= innerWidth + 60;
+    if (p.crystal) {
+      p.rot += p.spin + wind * 0.004;
+      drawCrystal(ctx, x, p.y, p.r, p.rot, p.a);
+    } else {
+      ctx.beginPath();
+      ctx.arc(x, p.y, p.r, 0, Math.PI * 2);
+      ctx.fillStyle = `rgba(255,255,255,${p.a})`;
+      ctx.fill();
+    }
   }
   if (!reduceMotion) requestAnimationFrame(drawSnow);
 }
@@ -48,12 +98,44 @@ addEventListener('resize', resize);
 drawSnow();
 
 /* ------------------------------------------------------------------ */
+/* Snowflakes scattered over the whole page (not only the screen)      */
+/* ------------------------------------------------------------------ */
+(function decor() {
+  const box = document.getElementById('decor');
+  if (!box) return;
+  // fixed seed, so the flakes stay where they are when the page is rebuilt
+  let seed = 20261218;
+  const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
+  function build() {
+    const h = Math.max(document.documentElement.scrollHeight, innerHeight);
+    box.style.height = h + 'px';
+    seed = 20261218;
+    const n = Math.round(h / (innerWidth < 600 ? 150 : 105));
+    let html = '';
+    for (let i = 0; i < n; i++) {
+      const big = rnd() < 0.25;
+      const s = big ? 26 + rnd() * 22 : 9 + rnd() * 15;
+      html += `<i class="dflake" style="--x:${(rnd() * 98).toFixed(1)};--y:${(rnd() * (h - 40)).toFixed(0)};--s:${s.toFixed(0)};` +
+        `--o:${(big ? 0.12 + rnd() * 0.14 : 0.22 + rnd() * 0.3).toFixed(2)};--r:${(rnd() * 360).toFixed(0)}deg;` +
+        `--d:${(9 + rnd() * 10).toFixed(1)}s;--dl:${(-rnd() * 12).toFixed(1)}s;--sw:${(-18 + rnd() * 36).toFixed(0)}"></i>`;
+    }
+    box.innerHTML = html;
+  }
+  build();
+  let t;
+  const later = () => { clearTimeout(t); t = setTimeout(build, 200); };
+  addEventListener('resize', later);
+  addEventListener('load', later);
+  if (window.ResizeObserver) new ResizeObserver(later).observe(document.body);
+})();
+
+/* ------------------------------------------------------------------ */
 /* Christmas lights                                                    */
 /* ------------------------------------------------------------------ */
 (function garland() {
   const box = document.getElementById('garland');
   if (!box) return;
-  const colors = ['#ff3b3f', '#ffc83d', '#2fd97c', '#ffffff', '#4aa8ff'];
+  const colors = ['#ff4a4d', '#ffe6b0'];          // red and warm white only
   function build() {
     box.innerHTML = '';
     const w = innerWidth, seg = innerWidth < 600 ? 70 : 96, sag = 22;
@@ -107,138 +189,6 @@ audio.addEventListener('ended', () => {
   musicButton.classList.remove('playing');
   musicLabel.textContent = 'PLAY MUSIC';
   musicButton.setAttribute('aria-label', 'Play music');
-});
-
-/* ------------------------------------------------------------------ */
-/* Interactive Santa — drag / touch / keyboard, same feel as before    */
-/*                                                                     */
-/* The sleigh exists as four views (front, left, back, right). While   */
-/* it turns, the two nearest views are tilted toward each other and    */
-/* cross-faded, so it reads as one object spinning around.             */
-/* ------------------------------------------------------------------ */
-const cardStage = document.getElementById('cardStage');
-const santa = document.getElementById('santa');
-const layerA = document.getElementById('santaA');
-const layerB = document.getElementById('santaB');
-
-// yaw 0 = front, 90 = the sleigh points to the right, 180 = back, 270 = points left
-const VIEWS = [
-  { src: 'santa-front.webp', flip: false },
-  { src: 'santa-side.webp',  flip: true  },
-  { src: 'santa-back.webp',  flip: false },
-  { src: 'santa-side.webp',  flip: false }
-];
-const HOME_X = -4;
-const HOME_Y = 16;
-const MAX_TILT = 22;
-let velY = 0;
-let velX = 0;
-let rotX = HOME_X;
-let rotY = HOME_Y;
-let targetX = rotX;
-let targetY = rotY;
-let dragging = false;
-let lastX = 0;
-let lastY = 0;
-let moved = false;
-let lastMoveT = 0;
-
-function clamp(value, min, max) { return Math.max(min, Math.min(max, value)); }
-function normalizeAngle(angle) {
-  return ((angle + 180) % 360 + 360) % 360 - 180;
-}
-function shortestDelta(from, to) { return normalizeAngle(to - from); }
-function smooth(a, b, x) {
-  const t = clamp((x - a) / (b - a), 0, 1);
-  return t * t * (3 - 2 * t);
-}
-
-const shown = [null, null];
-function setLayer(layer, slot, view, opacity, yaw, flipped) {
-  if (shown[slot] !== view.src) { layer.src = view.src; shown[slot] = view.src; }
-  layer.style.opacity = opacity;
-  layer.style.transform = `scaleX(${flipped ? -1 : 1}) rotateY(${flipped ? -yaw : yaw}deg)`;
-  layer.style.zIndex = slot;
-}
-
-function paintSanta() {
-  const a = ((rotY % 360) + 360) % 360;
-  const k = Math.floor(a / 90);
-  const t = (a - k * 90) / 90;                 // 0..1 between view k and k+1
-  const cur = VIEWS[k % 4];
-  const nxt = VIEWS[(k + 1) % 4];
-  const u = smooth(0.40, 0.60, t);             // how far the cross-fade has gone
-  const lean = 0.45;                           // share of the real angle that gets drawn
-  setLayer(layerA, 0, cur, u < 0.5 ? 1 : 2 * (1 - u), t * 90 * lean, cur.flip);
-  setLayer(layerB, 1, nxt, u < 0.5 ? 2 * u : 1, -(1 - t) * 90 * lean, nxt.flip);
-}
-
-function renderSanta() {
-  if (!dragging) {
-    targetY = normalizeAngle(targetY + velY);
-    targetX = clamp(targetX + velX, -MAX_TILT, MAX_TILT);
-    velY *= 0.94;
-    velX *= 0.9;
-    if (Math.abs(velY) < 0.02) velY = 0;
-    if (Math.abs(velX) < 0.02) velX = 0;
-  }
-  rotX += (targetX - rotX) * 0.14;
-  rotY += shortestDelta(rotY, targetY) * 0.14;
-  santa.style.transform = `scale(var(--ms)) rotateX(${rotX}deg)`;
-  paintSanta();
-  requestAnimationFrame(renderSanta);
-}
-renderSanta();
-
-cardStage.addEventListener('pointerdown', (event) => {
-  if (event.pointerType === 'mouse' && event.button !== 0) return;
-  dragging = true;
-  moved = false;
-  velX = 0;
-  velY = 0;
-  lastX = event.clientX;
-  lastY = event.clientY;
-  cardStage.classList.add('is-dragging');
-  try { cardStage.setPointerCapture(event.pointerId); } catch (_) {}
-});
-
-cardStage.addEventListener('pointermove', (event) => {
-  if (!dragging) return;
-  const dx = event.clientX - lastX;
-  const dy = event.clientY - lastY;
-  if (Math.abs(dx) + Math.abs(dy) > 1) moved = true;
-  lastX = event.clientX;
-  lastY = event.clientY;
-  targetY = normalizeAngle(targetY + dx * 0.55);
-  targetX = clamp(targetX - dy * 0.12, -MAX_TILT, MAX_TILT);
-  lastMoveT = performance.now();
-  velY = dx * 0.35;
-  velX = -dy * 0.05;
-});
-
-function stopDrag(event) {
-  if (!dragging) return;
-  dragging = false;
-  if (performance.now() - lastMoveT > 90) { velX = 0; velY = 0; }
-  cardStage.classList.remove('is-dragging');
-  try { cardStage.releasePointerCapture(event.pointerId); } catch (_) {}
-}
-cardStage.addEventListener('pointerup', stopDrag);
-cardStage.addEventListener('pointercancel', stopDrag);
-cardStage.addEventListener('lostpointercapture', () => {
-  dragging = false;
-  cardStage.classList.remove('is-dragging');
-});
-
-cardStage.addEventListener('dblclick', () => { targetX = HOME_X; targetY = HOME_Y; });
-
-santa.addEventListener('keydown', (event) => {
-  const step = event.shiftKey ? 30 : 15;
-  if (event.key === 'ArrowLeft') targetY = normalizeAngle(targetY - step);
-  if (event.key === 'ArrowRight') targetY = normalizeAngle(targetY + step);
-  if (event.key === 'ArrowUp') targetX = clamp(targetX - 6, -MAX_TILT, MAX_TILT);
-  if (event.key === 'ArrowDown') targetX = clamp(targetX + 6, -MAX_TILT, MAX_TILT);
-  if (event.key === 'Home') { targetX = HOME_X; targetY = HOME_Y; }
 });
 
 /* ------------------------------------------------------------------ */
@@ -296,6 +246,81 @@ document.addEventListener('keydown', (event) => {
 });
 
 /* ------------------------------------------------------------------ */
+/* Snow that falls off the buttons                                     */
+/* ------------------------------------------------------------------ */
+const fx = document.getElementById('fx');
+const fctx = fx.getContext('2d');
+let bits = [];
+let fxRunning = false;
+let fxLast = 0;
+
+function resizeFx() {
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  fx.width = innerWidth * dpr;
+  fx.height = innerHeight * dpr;
+  fctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+}
+resizeFx();
+addEventListener('resize', resizeFx);
+
+function emitSnow(el, count, power = 1) {
+  if (reduceMotion) return;
+  const r = el.getBoundingClientRect();
+  for (let i = 0; i < count; i++) {
+    const crystal = Math.random() < 0.38;
+    bits.push({
+      x: r.left + r.width * (0.1 + Math.random() * 0.8),
+      y: r.top + (Math.random() * 6 - 3),
+      vx: (Math.random() - 0.5) * 1.8 * power,
+      vy: -(0.3 + Math.random() * 1.6) * power,       // a small pop upwards, then it falls
+      g: 0.05 + Math.random() * 0.04,
+      crystal,
+      r: crystal ? 3.5 + Math.random() * 3.5 : 1.2 + Math.random() * 2,
+      rot: Math.random() * 6.28,
+      spin: (Math.random() - 0.5) * 0.18,
+      ph: Math.random() * 6.28,
+      age: 0,
+      life: 1100 + Math.random() * 900
+    });
+  }
+  if (bits.length > 260) bits.splice(0, bits.length - 260);
+  if (!fxRunning) {
+    fxRunning = true;
+    fxLast = performance.now();
+    requestAnimationFrame(fxFrame);
+  }
+}
+
+function fxFrame(now) {
+  const elapsed = Math.min(now - fxLast, 100);
+  const dt = elapsed / 16.67;
+  fxLast = now;
+  fctx.clearRect(0, 0, innerWidth, innerHeight);
+  for (const p of bits) {
+    p.age += elapsed;
+    p.vy += p.g * dt;
+    p.vx *= 1 - 0.015 * dt;
+    p.vy = Math.min(p.vy, 2.2);                       // snow never falls fast
+    p.x += (p.vx + Math.sin(p.age * 0.008 + p.ph) * 0.35) * dt;
+    p.y += p.vy * dt;
+    p.rot += p.spin * dt;
+    const alpha = Math.min(1, (1 - p.age / p.life) * 1.5);
+    if (alpha <= 0) continue;
+    if (p.crystal) {
+      drawCrystal(fctx, p.x, p.y, p.r, p.rot, alpha);
+    } else {
+      fctx.beginPath();
+      fctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+      fctx.fillStyle = `rgba(255,255,255,${alpha})`;
+      fctx.fill();
+    }
+  }
+  bits = bits.filter((p) => p.age < p.life && p.y < innerHeight + 20);
+  if (bits.length) requestAnimationFrame(fxFrame);
+  else { fxRunning = false; fctx.clearRect(0, 0, innerWidth, innerHeight); }
+}
+
+/* ------------------------------------------------------------------ */
 /* iPhone-style buttons: grow under the finger, spring, light, lean    */
 /* (from the tutorial; every .apple-button on the page gets it)        */
 /* ------------------------------------------------------------------ */
@@ -328,10 +353,13 @@ const AppleButtons = window.AppleButtons = { grow: 10, lean: 8 };
       el.style.translate = `${b.x.at}px ${b.y.at}px`;
       el.style.scale = `${grow * long} ${grow / long}`;
       el.style.setProperty('--light', b.press.at * 0.25);
+      // the snow cap sways with the same spring
+      el.style.setProperty('--press', b.press.at.toFixed(4));
+      el.style.setProperty('--lx', b.x.at.toFixed(3));
       if (!b.from && [b.press, b.x, b.y].every(resting)) {
         el.style.translate = '';
         el.style.scale = '';
-        el.style.removeProperty('--light');
+        ['--light', '--press', '--lx'].forEach((v) => el.style.removeProperty(v));
         live.delete(b);
       }
     });
@@ -349,8 +377,43 @@ const AppleButtons = window.AppleButtons = { grow: 10, lean: 8 };
     }
   }
 
+  // where the little flakes lie on each kind of button (left %, top %, size px)
+  const SLOTS = {
+    pill:  [[9, 56, 11], [90, 30, 9], [76, 86, 7], [30, 12, 6]],
+    round: [[72, 64, 8], [22, 72, 6]],
+    music: [[96, 22, 8], [3, 74, 6], [70, 88, 6]],
+    card:  [[86, 70, 14], [55, 20, 9], [62, 82, 8], [96, 14, 7]]
+  };
+  function addFlakes(el) {
+    const kind = el.classList.contains('round') ? 'round'
+      : el.classList.contains('music-toggle') ? 'music'
+      : el.classList.contains('project-card') ? 'card' : 'pill';
+    SLOTS[kind].forEach(([l, t, s], i) => {
+      const f = document.createElement('i');
+      f.className = 'sf';
+      f.setAttribute('aria-hidden', 'true');
+      const away = 16 + Math.random() * 14;           // on press they fly away from the middle
+      const ang = Math.atan2(t - 50, l - 50) + (Math.random() - 0.5) * 0.8;
+      f.style.cssText = `--l:${l};--t:${t};--s:${s};--dx:${(Math.cos(ang) * away).toFixed(1)};--dy:${(Math.sin(ang) * away).toFixed(1)};` +
+        `--rt:${Math.round(100 + Math.random() * 140) * (i % 2 ? -1 : 1)}deg;--sp:${(14 + Math.random() * 10).toFixed(1)}s;` +
+        `--tw:${(3 + Math.random() * 3).toFixed(1)}s;--dl:${(-Math.random() * 4).toFixed(1)}s`;
+      el.appendChild(f);
+    });
+  }
+
+  function knockOffSnow(el) {
+    if (reduceMotion) return;
+    el.classList.remove('shaken');
+    void el.offsetWidth;                              // restart the animation
+    el.classList.add('shaken');
+  }
+
   function setup(el) {
-    const b = { el, press: spring(), x: spring(), y: spring(), from: null };
+    const b = { el, press: spring(), x: spring(), y: spring(), from: null, trickle: 0 };
+    addFlakes(el);
+    el.addEventListener('animationend', (e) => {
+      if (e.target === el && e.animationName === 'capShake') el.classList.remove('shaken');
+    });
 
     // links are draggable by default; a native drag would cancel the pointer and kill the effect
     el.addEventListener('dragstart', (e) => e.preventDefault());
@@ -363,12 +426,17 @@ const AppleButtons = window.AppleButtons = { grow: 10, lean: 8 };
       const r = el.getBoundingClientRect();
       el.style.setProperty('--x', (e.clientX - r.left) + 'px');
       el.style.setProperty('--y', (e.clientY - r.top) + 'px');
+      el.classList.add('pressing');
+      knockOffSnow(el);
+      emitSnow(el, Math.round(Math.min(26, 8 + r.width / 40)));
       wake(b);
     });
 
     const release = () => {
+      if (b.from) emitSnow(el, 5, 0.6);              // the cap springs back and shakes a bit more loose
       b.from = null;
       b.press.to = b.x.to = b.y.to = 0;
+      el.classList.remove('pressing');
       wake(b);
     };
     el.addEventListener('pointerup', release);
@@ -383,6 +451,9 @@ const AppleButtons = window.AppleButtons = { grow: 10, lean: 8 };
       if (!b.from) return;
       b.x.to = AppleButtons.lean * Math.tanh((e.clientX - b.from.clientX) / 90);
       b.y.to = AppleButtons.lean * Math.tanh((e.clientY - b.from.clientY) / 90);
+      // dragging it about shakes a few more flakes off
+      const now = performance.now();
+      if (now - b.trickle > 90) { b.trickle = now; emitSnow(el, 2, 0.5); }
     });
   }
 

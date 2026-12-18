@@ -6,10 +6,12 @@
   <meta name="theme-color" content="#06130d" />
   <meta name="description" content="LIGHT — personal portfolio, digital projects, plugins, web and design." />
   <title>LIGHT — Portfolio</title>
-  <link rel="stylesheet" href="style.css?v=3" />
+  <link rel="stylesheet" href="style.css?v=5" />
 </head>
 <body>
   <canvas id="snow" aria-hidden="true"></canvas>
+  <div class="decor" id="decor" aria-hidden="true"></div>
+  <canvas id="fx" aria-hidden="true"></canvas>
   <div class="aurora" aria-hidden="true"></div>
   <div class="garland" id="garland" aria-hidden="true"></div>
 
@@ -44,11 +46,8 @@
         <div class="moon"></div>
         <div class="hero-card-stage" id="cardStage">
           <div class="card-glow" aria-hidden="true"></div>
-          <div class="santa" id="santa" role="img" aria-label="Интерактивный Санта на санях: потяните, чтобы повернуть" tabindex="0">
-            <div class="santa-bob">
-              <img class="sv sv-a" id="santaA" src="santa-front.webp" alt="" width="600" height="480" draggable="false">
-              <img class="sv sv-b" id="santaB" src="santa-side.webp" alt="" width="600" height="480" draggable="false">
-            </div>
+          <div class="santa" id="santa" role="img" aria-label="Интерактивные 3D-сани с Сантой: потяните, чтобы повернуть" tabindex="0">
+            <img class="santa-fallback" src="santa-front.webp" alt="" width="600" height="480" draggable="false">
           </div>
         </div>
         <div class="hero-card-hint"><span class="drag-dot"></span> DRAG TO ROTATE</div>
@@ -57,22 +56,22 @@
     </section>
 
     <section class="links-section reveal delay-4" aria-label="Ссылки">
-      <a class="project-card apple-button red" href="https://t.me/clozle" target="_blank" rel="noopener">
+      <a class="project-card apple-button glass" href="https://t.me/clozle" target="_blank" rel="noopener">
         <span class="card-number">01</span>
         <div><h2>Telegram</h2><p>@clozle</p></div>
         <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
       </a>
-      <a class="project-card apple-button green" href="https://www.instagram.com/light.yeep" target="_blank" rel="noopener">
+      <a class="project-card apple-button glass" href="https://www.instagram.com/light.yeep" target="_blank" rel="noopener">
         <span class="card-number">02</span>
         <div><h2>Instagram</h2><p>@light.yeep</p></div>
         <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
       </a>
-      <a class="project-card apple-button red" href="https://t.me/LightStarRobot" target="_blank" rel="noopener">
+      <a class="project-card apple-button glass" href="https://t.me/LightStarRobot" target="_blank" rel="noopener">
         <span class="card-number">03</span>
         <div><h2>Stars Bot</h2><p>@LightStarRobot</p></div>
         <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
       </a>
-      <a class="project-card apple-button green" href="https://t.me/notMyProblem15" target="_blank" rel="noopener">
+      <a class="project-card apple-button glass" href="https://t.me/notMyProblem15" target="_blank" rel="noopener">
         <span class="card-number">04</span>
         <div><h2>My Projects</h2><p>Explore my work</p></div>
         <span class="arrow" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></svg></span>
@@ -155,10 +154,13 @@
       <span class="status"><i></i> AVAILABLE ONLINE</span>
     </footer>
   </main>
+  <div class="snow-drift" aria-hidden="true"></div>
 
   <audio id="bgMusic" loop preload="metadata">
     <source src="./last-christmas.mp3" type="audio/mpeg" />
   </audio>
-  <script src="script.js?v=3"></script>
+  <script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+  <script src="script.js?v=5"></script>
+  <script type="module" src="santa3d.js?v=5"></script>
 </body>
 </html>
